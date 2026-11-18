@@ -8,14 +8,17 @@ Elk vak heeft een eigen map. Alles van dat vak staat in die map.
 
 ```
 index.html                         ← de startpagina met alle vakken
-assets/                            ← de audiospeler (hier niets aan veranderen)
-sociale-en-gedragswetenschappen/   ← één vak
+assets/                            ← alleen de audiospeler (hier niets in zetten)
+sociale-en-gedragswetenschappen/   ← vak 1
     index.html                     ← overzicht van dit vak
     ... simpel uitgelegd.html      ← de uitlegpagina's
-    Flashcards ... .html
-    Vakfiche ... .html
-    schemas ... .pdf
-    audio/                         ← alle mp3's en audiogidsen van dit vak
+    audio/                         ← mp3's en audiogidsen van dit vak
+natuurwetenschappen/               ← vak 2
+    index.html                     ← overzicht van dit vak
+    biologie.html, chemie.html ... ← een pagina per onderdeel
+    Schema per onderdeel ... .html
+    audio/                         ← mp3's en audiogidsen van dit vak
+    documenten/                    ← vakfiches en PDF's van de Examencommissie
 ```
 
 ## Een nieuw vak toevoegen (voor mama)
@@ -25,6 +28,7 @@ sociale-en-gedragswetenschappen/   ← één vak
 3. Zet de mp3's in een map `audio` binnen die vakmap.
 4. Ga naar deze repo op GitHub en klik op **Add file** → **Upload files**.
 5. Sleep de **hele vakmap** in het venster. De mappen blijven dan behouden.
+   Let op: upload op de **hoofdpagina** van de repo, niet in de map `assets`.
 6. Klik onderaan op **Commit changes**.
 7. Stuur Yae een berichtje. Die maakt er een pagina van en zet het vak op de startpagina.
 

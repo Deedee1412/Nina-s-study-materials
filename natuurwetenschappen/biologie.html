@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biologie: natuurwetenschappen</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--tx:#1d1d22;--mu:#55555f;--bd:#e3e0d8;--ex:#fff6dd;--exb:#e8c75a;--a:#1f8a5b;--tint:#eef7f1;--on-a:#fff;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16161a;--card:#202027;--tx:#f1f0ec;--mu:#b5b4bd;--bd:#34343e;--ex:#3a3320;--exb:#a88a2c;--a:#5fd6a0;--tint:#1b3328;--on-a:#16161a}}
+:root[data-theme="dark"]{--bg:#16161a;--card:#202027;--tx:#f1f0ec;--mu:#b5b4bd;--bd:#34343e;--ex:#3a3320;--exb:#a88a2c;--a:#5fd6a0;--tint:#1b3328;--on-a:#16161a}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:19px;line-height:1.7;letter-spacing:.01em;word-spacing:.06em;overflow-wrap:break-word}
+main{max-width:700px;margin:0 auto;padding:0 20px 96px}
+b{font-weight:700}
+i,em{font-style:normal;font-weight:700}
+a{color:var(--a);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:6px}
+.readbar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--a);z-index:20}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:24px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:700;font-size:.9rem}
+.back:hover{border-color:var(--a);color:var(--a)}
+.stepno{color:var(--mu);font-size:.9rem}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.7rem,7vw,2.4rem);hyphens:auto;line-height:1.15;letter-spacing:-.01em;margin:32px 0 12px;color:var(--a)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.5rem;line-height:1.25;margin:0 0 12px}
+p{margin:10px 0}
+.sub{color:var(--mu)}
+main > .sub{font-size:1.05rem;max-width:36em}
+.navlabel{margin:28px 0 0;font-size:.85rem;font-weight:700;color:var(--mu)}
+.navwrap{position:sticky;top:0;z-index:10;background:var(--bg);margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--bd)}
+.navwrap:after{content:"";position:absolute;right:0;top:0;bottom:0;width:36px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 36px 10px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:700;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.nav a:hover{border-color:var(--a)}
+.nav a.on{background:var(--a);border-color:var(--a);color:var(--on-a)}
+section{padding:40px 0 32px;border-bottom:1px solid var(--bd);counter-reset:st}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 28px;margin:18px 0}
+.box{padding:12px 0;border-top:1px solid var(--bd)}
+.box b{display:block;color:var(--a)}
+.box i{display:none}
+.ex{background:var(--ex);border-radius:8px;padding:14px 18px;margin:18px 0}
+.ex:before{content:"Voorbeeld";display:block;font-weight:700;margin-bottom:2px}
+.eff{margin:8px 0 4px;color:var(--mu)}
+.eff:before{content:"Invloed op gedrag: ";font-weight:700;color:var(--tx)}
+.step{display:grid;grid-template-columns:2rem 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--bd);counter-increment:st}
+.step.plain{grid-template-columns:1fr}
+.step .e{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;color:var(--a);line-height:1.6}
+.step .e:before{content:counter(st)}
+.pill{display:inline-block;background:var(--a);color:var(--on-a);padding:0 10px;border-radius:6px;font-weight:700;font-size:1rem;line-height:1.6}
+.tip{background:var(--tint);border-radius:8px;padding:14px 18px;margin-top:20px}
+.tip:before{content:"Onthoud";display:block;font-weight:700;color:var(--a)}
+.tablewrap{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.tablehint{display:none;font-size:.85rem;color:var(--mu);margin:14px 0 -10px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:.92rem}
+td,th{padding:10px 12px 10px 0;vertical-align:top;text-align:left;border-bottom:1px solid var(--bd)}
+th{border-bottom:2px solid var(--a);font-weight:700}
+details{background:var(--card);border:2px solid var(--bd);border-radius:8px;margin:10px 0}
+details:hover{border-color:var(--a)}
+summary{list-style:none;display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 16px;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";flex-shrink:0;width:28px;height:28px;border-radius:6px;background:var(--a);color:var(--on-a);display:grid;place-items:center;font-size:1.2rem;line-height:1;margin-top:1px}
+details[open] summary:before{content:"\2212"}
+summary:after{content:"Tik voor antwoord";margin-left:auto;flex-shrink:0;font-size:.8rem;font-weight:400;color:var(--mu);padding-top:3px}
+details[open] summary:after{content:"Verberg"}
+details p{margin:0;padding:0 16px 14px 56px}
+details p:before{content:"Antwoord: ";font-weight:700;color:var(--a)}
+a.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:18px;background:var(--a);color:var(--on-a);text-decoration:none;font-weight:700;border-radius:8px;padding:0 20px}
+a.btn:after{content:"\2192"}
+a.btn:hover{filter:brightness(1.08)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.pager a{display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:12px 18px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none}
+.pager a:hover{border-color:var(--a)}
+.pager small{color:var(--mu);font-size:.85rem;font-weight:700}
+.pager b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--a)}
+.pager .next{grid-column:2;text-align:right}
+@media (max-width:540px){
+ body{font-size:18px}
+ main{padding:0 16px 80px}
+ .navwrap{margin:0 -16px;padding:0 16px}
+ h1{margin-top:24px}
+ h2{font-size:1.35rem}
+ section{padding:32px 0 26px}
+ .row{grid-template-columns:1fr}
+ .tablehint{display:block}
+ summary:after{display:none}
+ details p{padding-left:16px}
+ .pager{grid-template-columns:1fr}
+ .pager .next{grid-column:1;text-align:left}
+ a.btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../assets/luisteren.css">
+</head>
+<body>
+<main>
+<div class="readbar"></div>
+<div class="topbar"><a class="back" href="index.html">&larr; Natuurwetenschappen</a><span class="stepno">Onderdeel 1 van 4</span></div>
+<h1>Biologie</h1>
+<p class="sub">30% van het examen. Luister de blokken een voor een. Na elk blok: pauze en de kernwoorden hardop zeggen.</p>
+<section class="listen" id="luister">
+<h2>Luisteren</h2>
+<p class="listen-sub">11 korte blokken, samen ongeveer 21 minuten. Luister elk blok 3 keer, op verschillende dagen. De bolletjes tellen mee.</p>
+<ol class="tracks">
+<li><a href="audio/Blok%201.1.%20Planten%20en%20water.mp3" data-dur="2:33">Planten en water</a></li>
+<li><a href="audio/Blok%201.2.%20Van%20prikkel%20tot%20reactie.mp3" data-dur="2:00">Van prikkel tot reactie</a></li>
+<li><a href="audio/Blok%201.3.%20Het%20oog.mp3" data-dur="2:02">Het oog</a></li>
+<li><a href="audio/Blok%201.4.%20Het%20zenuwstelsel.mp3" data-dur="2:06">Het zenuwstelsel</a></li>
+<li><a href="audio/Blok%201.5.%20De%20spieren.mp3" data-dur="1:48">De spieren</a></li>
+<li><a href="audio/Blok%201.6.%20Klieren%20en%20hormonen.mp3" data-dur="1:46">Klieren en hormonen</a></li>
+<li><a href="audio/Blok%201.7.%20Voortplanting.mp3" data-dur="2:01">Voortplanting</a></li>
+<li><a href="audio/Blok%201.8.%20Micro-organismen.mp3" data-dur="1:49">Micro-organismen</a></li>
+<li><a href="audio/Blok%201.9.%20Gedrag%20en%20interactie.mp3" data-dur="1:42">Gedrag en interactie</a></li>
+<li><a href="audio/Blok%201.10.%20Materie-%20en%20energiestromen.mp3" data-dur="1:46">Materie- en energiestromen</a></li>
+<li><a href="audio/Blok%201.11.%20Levensreddend%20handelen.mp3" data-dur="1:44">Levensreddend handelen</a></li>
+</ol>
+<p class="listen-foot">Liever meelezen? <a href="audio/Audio-studiegids_1.%20Biologie.pdf">Open de audiogids als PDF</a>.</p>
+</section>
+
+<section id="oefenen">
+<h2>Oefenen</h2>
+<p>Op de schemapagina vind je per onderdeel de schema's, oefenvragen en flashcards.</p>
+<a class="btn" href="Schema%20per%20onderdeel%20%E2%80%93%20natuurwetenschappen.html">Naar schema's en oefenvragen</a>
+</section>
+<nav class="pager"><a class="next" href="chemie.html"><small>Volgende &rarr;</small><b>Chemie</b></a></nav>
+</main>
+<script src="../assets/luisteren.js"></script>
+</body>
+</html>
