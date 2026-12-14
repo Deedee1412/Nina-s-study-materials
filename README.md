@@ -19,6 +19,10 @@ natuurwetenschappen/               ← vak 2
     Schema per onderdeel ... .html
     audio/                         ← mp3's en audiogidsen van dit vak
     documenten/                    ← vakfiches en PDF's van de Examencommissie
+Geschiedenis/                      ← vak 3
+    index.html                     ← overzicht van dit vak
+    vakfiches en PDF's
+    Audio/                         ← mp3's en de voorleestekst van dit vak
 ```
 
 ## Een nieuw vak toevoegen (voor mama)

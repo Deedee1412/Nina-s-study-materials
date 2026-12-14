@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geschiedenis</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --card: #fff;
+    --tx: #1d1d22;
+    --mu: #55555f;
+    --bd: #e3e0d8;
+    --ex: #fff6dd;
+    --on-a: #fff;
+    --a: #a8462b; --tint: #fbeee9;
+    --c1: #1f8a5b; --t1: #eef7f1;
+    --c2: #c2560f; --t2: #fdeee1;
+    --c3: #7a4fd0; --t3: #f1ecfb;
+    --base: 19px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16161a;
+      --card: #202027;
+      --tx: #f1f0ec;
+      --mu: #b5b4bd;
+      --bd: #34343e;
+      --ex: #3a3320;
+      --on-a: #16161a;
+      --a: #f0937a; --tint: #3d241d;
+      --c1: #5fd6a0; --t1: #1b3328;
+      --c2: #f5a468; --t2: #3d2a1a;
+      --c3: #b79cf5; --t3: #2b2442;
+    }
+  }
+  html.big { --base: 22px; }
+
+  * { box-sizing: border-box; }
+  html { font-size: var(--base); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--tx);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    word-spacing: 0.06em;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px 96px;
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--tx);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 24px;
+    font-size: 0.9rem;
+    color: var(--mu);
+  }
+  .size-btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--card);
+    color: var(--tx);
+    border: 2px solid var(--bd);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .size-btn:hover { border-color: var(--tx); }
+  .home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--bd); border-radius: 8px; background: var(--card); color: var(--tx); text-decoration: none; font-weight: 700; }
+  .home:hover { border-color: var(--tx); }
+
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    hyphens: auto;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 32px 0 14px;
+  }
+  .intro {
+    color: var(--mu);
+    font-size: 1.05rem;
+    max-width: 30em;
+    margin: 0;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 28px 0 8px;
+    font-size: 0.9rem;
+  }
+  .segs { display: flex; gap: 6px; }
+  .seg {
+    width: 34px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--bd);
+  }
+  .seg.on:nth-child(1) { background: var(--c1); }
+  .seg.on:nth-child(2) { background: var(--c2); }
+  .seg.on:nth-child(3) { background: var(--c3); }
+
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 48px 0 4px;
+  }
+  .h2-sub { color: var(--mu); margin: 0 0 14px; font-size: 0.95rem; }
+  h3 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 28px 0 10px;
+  }
+
+  /* Aanbevolen route */
+  .route {
+    background: var(--card);
+    border: 2px dashed var(--bd);
+    border-radius: 10px;
+    padding: 14px 20px 6px;
+    margin-top: 28px;
+  }
+  .route b { display: block; }
+  .route ol { margin: 6px 0 8px; padding-left: 1.4em; }
+  .route li { margin: 4px 0; }
+
+  /* Leren en testen: grote klikbare kaarten */
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .item:hover { border-color: var(--c); }
+  .item a {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    color: inherit;
+    text-decoration: none;
+    min-height: 88px;
+  }
+  .item .n {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--c);
+  }
+  .item b {
+    display: block;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .item .desc { display: block; color: var(--mu); font-size: 0.9rem; }
+  .item .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--on-a);
+    background: var(--c);
+    border-radius: 8px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .item a:hover b { color: var(--c); }
+  .i1 { --c: var(--c1); --t: var(--t1); }
+  .i2 { --c: var(--c2); --t: var(--t2); }
+  .i3 { --c: var(--c3); --t: var(--t3); }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--t);
+    color: var(--tx);
+    border: 0;
+    border-left: 2px solid var(--bd);
+    padding: 0 18px;
+    cursor: pointer;
+  }
+  .check .box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--c);
+    border-radius: 5px;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--on-a);
+  }
+  .item.is-done .check .box { background: var(--c); }
+  .item.is-done .check .box::after { content: "\2713"; }
+
+  /* Audio: de speler zelf komt uit ../assets/luisteren.css */
+  .listen-foot { font-size: 0.9rem; color: var(--mu); }
+  .listen-foot a { color: var(--a); font-weight: 700; }
+
+  /* Lijsten met links (video's en documenten) */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 12px 18px;
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .list a:hover { border-color: var(--tx); }
+  .list b { display: block; }
+  .list .desc { display: block; color: var(--mu); font-size: 0.9rem; }
+  .list .arrow { font-size: 1.3rem; font-weight: 700; }
+  .leg { color: var(--mu); font-size: 0.9rem; margin: 0 0 8px; }
+
+  .note {
+    background: var(--ex);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 48px;
+  }
+  .note + .note { margin-top: 16px; }
+  .note b { display: block; }
+  .note p { margin: 4px 0 0; }
+
+  @media (max-width: 540px) {
+    html { --base: 18px; }
+    html.big { --base: 21px; }
+    main { padding: 0 16px 80px; }
+    h1 { margin-top: 24px; }
+    .item { grid-template-columns: 1fr; }
+    .item a { grid-template-columns: 2.2rem 1fr; padding: 16px 16px 12px; min-height: 0; }
+    .item .n { font-size: 1.7rem; }
+    .item .go { grid-column: 2; justify-self: start; margin-top: 4px; }
+    .check {
+      border-left: 0;
+      border-top: 2px solid var(--bd);
+      min-height: 48px;
+      justify-content: flex-start;
+      padding: 0 16px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="../assets/luisteren.css">
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="home" href="../index.html">&larr; Alle vakken</a>
+    <button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">Tekst groter</button>
+  </div>
+
+  <h1>Geschiedenis</h1>
+  <p class="intro">Alles op één plek. Tik op een kaart en vink aan als je het gedaan hebt.</p>
+
+  <div class="progress" aria-live="polite">
+    <div class="segs"><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+    <span id="progressText">0 van 3 klaar</span>
+  </div>
+
+  <div class="route">
+    <b>Aanbevolen route</b>
+    <ol>
+      <li>Lees een blok in de simpele samenvatting.</li>
+      <li>Bekijk de grote tijdlijn in de spreadsheet.</li>
+      <li>Doe de flashcards en oefeningen onderaan het blok.</li>
+      <li>Kijk een video bij het blok (zie hieronder).</li>
+      <li>Doe de examentoets 1. Herhaal wat fout ging.</li>
+      <li>Doe de bronnenoefening.</li>
+      <li>Doe examentoets 2. Streef naar 80 tot 90%.</li>
+    </ol>
+  </div>
+
+  <h2>Leren en testen</h2>
+  <p class="h2-sub">Elke kaart opent in een nieuw tabblad.</p>
+  <ol class="toc">
+    <li class="item i1" data-id="samenvatting">
+      <a href="https://claude.ai/artifact/UjYgDAXwRh78BqxvjLF1so" target="_blank" rel="noopener">
+        <span class="n">1</span>
+        <span>
+          <b>Simpele samenvatting</b>
+          <span class="desc">Alle blokken met tijdlijn en oefeningen onderaan elk blok.</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item i2" data-id="examentoets">
+      <a href="https://claude.ai/artifact/31Lmvgvtg8s9v2kZHPjtqi" target="_blank" rel="noopener">
+        <span class="n">2</span>
+        <span>
+          <b>Examentoets (2 toetsen)</b>
+          <span class="desc">20 vragen, geen hints, met score en nakijken.</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item i3" data-id="bronnenoefening">
+      <a href="https://claude.ai/artifact/JW6DmS2AazgsFQNEBSnn69" target="_blank" rel="noopener">
+        <span class="n">3</span>
+        <span>
+          <b>Bronnenoefening</b>
+          <span class="desc">4 oefeningen met stappenplan en voorbeeldantwoord.</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+  </ol>
+
+  <section class="listen" id="luister">
+    <h2>Luisteren</h2>
+    <p class="listen-sub">10 korte blokken, samen ongeveer 34 minuten. Luister elk blok 3 keer, op verschillende dagen. De bolletjes tellen mee.</p>
+    <ol class="tracks">
+      <li><a href="Audio/Blok%201.0%20Het%20examen.mp3" data-dur="1:54">Het examen</a></li>
+      <li><a href="Audio/Blok%201.1%20De%20kenmerken%20je%20gereedschapskist.mp3" data-dur="5:02">De kenmerken: je gereedschapskist</a></li>
+      <li><a href="Audio/Blok%201.2%20het%20referentiekader.mp3" data-dur="3:45">Het referentiekader</a></li>
+      <li><a href="Audio/Blok%202%20de%20middeleeuwen.mp3" data-dur="6:08">De middeleeuwen</a></li>
+      <li><a href="Audio/Blok%203%20de%20vroegmoderne%20tijd.mp3" data-dur="7:40">De vroegmoderne tijd</a></li>
+      <li><a href="Audio/Blok%204%20vergelijken.mp3" data-dur="1:33">Vergelijken</a></li>
+      <li><a href="Audio/Blok%205%20bronnen%20en%20kunst.mp3" data-dur="3:12">Bronnen en kunst</a></li>
+      <li><a href="Audio/Blok%206%20historische%20beeldvorming.mp3" data-dur="1:58">Historische beeldvorming</a></li>
+      <li><a href="Audio/Blok%207%20verleden%2C%20heden%2C%20toekomst.mp3" data-dur="1:48">Verleden, heden, toekomst</a></li>
+      <li><a href="Audio/Blok%208%20Slot%20tien%20sleuteldata.mp3" data-dur="1:13">Slot: tien sleuteldata</a></li>
+    </ol>
+    <p class="listen-foot">Liever laten voorlezen of meelezen? <a href="Audio/geschiedenis_audiogids_voorleestekst.docx">Download de voorleestekst (Word)</a>.</p>
+  </section>
+
+  <h2>Video's per onderwerp</h2>
+  <p class="leg">Tik op de naam. NL = Nederlands, EN = Engels. “Uit je studieplanning” = jouw eigen lijst. De andere video’s zijn aanvullingen voor onderwerpen die daar ontbreken. De meeste Nederlandse video’s komen van Schooltv (Nederland): goed voor de basis, maar het examen volgt altijd de Vlaamse vakfiche. Werkt een link niet? Zoek de titel op.</p>
+
+  <h3>Blok 1 · Referentiekader</h3>
+  <ul class="list">
+    <li><a href="https://www.youtube.com/watch?v=IqUrwVVLDmU" target="_blank" rel="noopener"><span><b>Alle periodes: van prehistorie tot nu (6 min)</b><span class="desc">“History in Periods” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=phI9LfNCrgo" target="_blank" rel="noopener"><span><b>Tijdrekening: eeuwen en jaartallen (3 min)</b><span class="desc">“The Timeline: Centuries and Years Explained” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 2 · Middeleeuwen</h3>
+  <ul class="list">
+    <li><a href="https://www.youtube.com/watch?v=f2iRWQ-92mM" target="_blank" rel="noopener"><span><b>De Middeleeuwen in het kort</b><span class="desc">“History - The Middle Ages” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=x9l_DDbX3kU" target="_blank" rel="noopener"><span><b>De Vroege Middeleeuwen (Franken, volksverhuizingen)</b><span class="desc">YouTube · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=8VPPQAcac6U" target="_blank" rel="noopener"><span><b>Europa in de Middeleeuwen: 1000 jaar in 20 minuten</b><span class="desc">“Medieval Europe: 1000 Years in 20 Minutes” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.klascement.net/video/174747/het-middeleeuwse-leenstelsel-of-feodaliteit-audiovisueel-lesmateriaal/" target="_blank" rel="noopener"><span><b>Feodaliteit: het middeleeuwse leenstelsel</b><span class="desc">KlasCement · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.schooltv.nl/video/histoclips-karel-de-grote/" target="_blank" rel="noopener"><span><b>Karel de Grote en de Franken</b><span class="desc">Schooltv Histoclip · NL · korte uitleg</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://schooltv.nl/video/vroeger-was-het-anders-in-de-middeleeuwse-stad/" target="_blank" rel="noopener"><span><b>De middeleeuwse stad</b><span class="desc">Schooltv · NL · met Amersfoort als voorbeeld</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.vrt.be/vrtnws/nl/2023/01/22/het-verhaal-van-vlaanderen-guldensporenslag/" target="_blank" rel="noopener"><span><b>Guldensporenslag (blok 2 en 7)</b><span class="desc">VRT, “Het verhaal van Vlaanderen”, aflevering 4 op VRT MAX · NL · dit artikel legt de aflevering uit. Docu met nagespeelde scenes, dus een aanvulling.</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.universiteitleiden.nl/nieuws/2022/07/leidse-wetenschappers-maken-ted-ed-videos-we-willen-de-islamitische-geschiedenis-integreren-in-de-wereldgeschiedenis" target="_blank" rel="noopener"><span><b>Het Arabische rijk: ontstaan en leven in Bagdad</b><span class="desc">TED-Ed, 2 video’s · EN · het bericht staat in het Nederlands</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 3 · Ontdekkingen en geloof</h3>
+  <ul class="list">
+    <li><a href="https://www.youtube.com/watch?v=N5IYVHgeDLM" target="_blank" rel="noopener"><span><b>Kolonisatie: hoe Europa de wereld veroverde (eerste deel)</b><span class="desc">“How Europe Conquered the World” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=yIGBjoXfaVw" target="_blank" rel="noopener"><span><b>De vroegmoderne tijd in het kort</b><span class="desc">“Early Modern Europe Explained” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://schooltv.nl/video/histoclips-de-ontdekkingsreizen-van-columbus/" target="_blank" rel="noopener"><span><b>Columbus en de ontdekkingsreizen</b><span class="desc">Schooltv Histoclip · NL</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://youtu.be/qLzHucYgNtg" target="_blank" rel="noopener"><span><b>De Renaissance</b><span class="desc">YouTube · NL · korte uitleg uit een lespagina</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="http://www.schooltv.nl/video/het-klokhuis-canon-erasmus/" target="_blank" rel="noopener"><span><b>Erasmus en het humanisme</b><span class="desc">Het Klokhuis · NL</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="http://www.schooltv.nl/video/histoclips-luther-en-de-hervorming/" target="_blank" rel="noopener"><span><b>Luther en de Reformatie</b><span class="desc">Schooltv Histoclip · NL</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 3 · Macht en de Nederlanden</h3>
+  <ul class="list">
+    <li><a href="https://schooltv.nl/video/de-tachtigjarige-oorlog-nederland-komt-in-opstand/" target="_blank" rel="noopener"><span><b>Waarom komt de Nederlandse opstand?</b><span class="desc">Schooltv · NL · Spaanse koning, geloof, Willem van Oranje</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://schooltv.nl/video/80-jaar-oorlog-in-de-klas-beeldenstorm/" target="_blank" rel="noopener"><span><b>De Beeldenstorm (1566)</b><span class="desc">Schooltv · NL</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://schooltv.nl/video/80-jaar-oorlog-in-de-klas-de-vrede-van-muenster/" target="_blank" rel="noopener"><span><b>De Vrede van Münster (1648)</b><span class="desc">Schooltv · NL · let op: vooral het Noorden. Het Zuiden blijft Spaans.</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://origins.osu.edu/watch/suleyman-magnificent" target="_blank" rel="noopener"><span><b>Süleyman de Prachtige (Ottomaans Rijk)</b><span class="desc">Ohio State University, Origins · EN</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 3 · Verlichting</h3>
+  <ul class="list">
+    <li><a href="https://schooltv.nl/video-item/clipphanger-wat-is-de-verlichting" target="_blank" rel="noopener"><span><b>Wat is de Verlichting?</b><span class="desc">Schooltv Clipphanger · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 3 · Revoluties en industrie</h3>
+  <ul class="list">
+    <li><a href="https://www.youtube.com/watch?v=YRsRxuXk0xM" target="_blank" rel="noopener"><span><b>Hoe verliep de Franse Revolutie?</b><span class="desc">YouTube · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=ODQSJGSXhho" target="_blank" rel="noopener"><span><b>Franse Revolutie: Pruiken en Revoluties</b><span class="desc">YouTube · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://schooltv.nl/video/de-eerste-stoommachines-geen-handwerk-maar-machinewerk/" target="_blank" rel="noopener"><span><b>Industriële revolutie: van handwerk naar machinewerk</b><span class="desc">Schooltv · NL · de eerste stoommachines</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h3>Blok 5 · Bronnen</h3>
+  <ul class="list">
+    <li><a href="https://www.youtube.com/watch?v=FK_sm-h7h28" target="_blank" rel="noopener"><span><b>Is een bron betrouwbaar?</b><span class="desc">“Betrouwbaarheid van bronnen” · YouTube · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=cErj0GXCx94" target="_blank" rel="noopener"><span><b>Een historische bron analyseren</b><span class="desc">“Historical Source Analysis” · YouTube · EN · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=CkCoeo4HSsg" target="_blank" rel="noopener"><span><b>Bronvragen beantwoorden</b><span class="desc">YouTube · NL · uit je studieplanning</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+  <p class="leg" style="margin-top:12px">Nog geen video gevonden voor het absolutisme (Lodewijk XIV). Gebruik daar de samenvatting.</p>
+
+  <h2>Documenten</h2>
+  <p class="h2-sub">Officiële vakfiches en een printversie van deze pagina.</p>
+  <ul class="list">
+    <li><a href="2026_geschiedenis_2DO.pdf"><span><b>Vakfiche 2026</b><span class="desc">Officieel, PDF</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="2027_geschiedenis_2DO.pdf"><span><b>Vakfiche 2027</b><span class="desc">Officieel, PDF</span></span><span class="arrow">&rarr;</span></a></li>
+    <li><a href="Geschiedenis%202de%20graad%20startpagina.pdf"><span><b>Startpagina om te printen</b><span class="desc">Route, video's en examen in het kort, PDF</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <div class="note">
+    <b>Grote tijdlijn (spreadsheet)</b>
+    <p>Een apart bestand. Open het op je computer, in Excel of in Google Sheets. Alle data staan op een rij, met kleuren per periode en een overzicht van de 7 blokken.</p>
+  </div>
+  <div class="note">
+    <b>Het examen</b>
+    <p>120 minuten, digitaal in Brussel. Geen giscorrectie, vul altijd iets in. ID mee. Gsm en samenvattingen in de locker. Afsluiten kan pas na 15 minuten.</p>
+  </div>
+  <div class="note">
+    <b>Punten per deel</b>
+    <p>Referentiekader 7,5% · middeleeuwen 27,5% · vroegmoderne tijd 27,5% · vergelijken 5% · bronnen 17,5% · beeldvorming 5% · verleden, heden, toekomst 10%.</p>
+  </div>
+</main>
+
+<script>
+  /* Voortgang per vak: de mapnaam van het vak zit in de sleutel */
+  var VAK = location.pathname.split("/").slice(-2, -1)[0] || "vak";
+  var KEY_DONE = "nina-study-done:" + VAK;
+  var KEY_BIG = "nina-study-big";
+
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var done = load(KEY_DONE, {});
+  var items = document.querySelectorAll(".item");
+  var segs = document.querySelectorAll(".seg");
+
+  function render() {
+    var count = 0;
+    items.forEach(function (item, i) {
+      var isDone = !!done[item.dataset.id];
+      var btn = item.querySelector(".check");
+      item.classList.toggle("is-done", isDone);
+      segs[i].classList.toggle("on", isDone);
+      btn.setAttribute("aria-pressed", isDone);
+      btn.querySelector(".lbl").textContent = isDone ? "Klaar" : "Klaar?";
+      if (isDone) count++;
+    });
+    document.getElementById("progressText").textContent =
+      count === items.length ? "Alles klaar, goed gedaan!" : count + " van " + items.length + " klaar";
+  }
+
+  items.forEach(function (item) {
+    item.querySelector(".check").addEventListener("click", function () {
+      done[item.dataset.id] = !done[item.dataset.id];
+      save(KEY_DONE, done);
+      render();
+    });
+  });
+
+  var sizeBtn = document.getElementById("sizeBtn");
+  function applySize(big) {
+    document.documentElement.classList.toggle("big", big);
+    sizeBtn.textContent = big ? "Tekst kleiner" : "Tekst groter";
+    sizeBtn.setAttribute("aria-pressed", big);
+  }
+  var big = load(KEY_BIG, false);
+  applySize(big);
+  sizeBtn.addEventListener("click", function () {
+    big = !big;
+    save(KEY_BIG, big);
+    applySize(big);
+  });
+
+  render();
+</script>
+<script src="../assets/luisteren.js"></script>
+</body>
+</html>
